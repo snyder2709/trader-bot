@@ -11,6 +11,7 @@ import { AiRiskAgentModule } from './ai-risk-agent/ai-risk-agent.module';
 import { BacktestModule } from './backtest/backtest.module';
 import { TelegramModule } from './telegram/telegram.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { RegistryModule } from './registry/registry.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
     BacktestModule,
     TelegramModule,
     DashboardModule,
+    RegistryModule,
   ],
 })
 export class AppModule {}

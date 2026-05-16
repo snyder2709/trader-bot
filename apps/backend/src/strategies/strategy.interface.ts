@@ -18,7 +18,11 @@ export interface Signal {
 
 export interface IStrategy {
   readonly name: string;
+  readonly title: string;
+  readonly description: string;
+  readonly riskLevel: 'safe' | 'risky';
   readonly requiredProvider: ProviderName | 'any';
+  readonly defaultParams: Record<string, unknown>;
   /** Проанализировать свечи и вернуть торговый сигнал или null */
   analyze(candles: OHLCV[], config: BotConfig): Signal | null;
 }

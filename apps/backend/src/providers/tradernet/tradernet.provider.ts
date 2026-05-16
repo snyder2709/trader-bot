@@ -22,6 +22,8 @@ import { PaperTradeService } from './paper-trade.service';
 @Injectable()
 export class TradernetProvider implements IExchangeProvider {
   readonly name = ProviderName.TRADERNET;
+  readonly title = 'Freedom Broker (Tradernet)';
+  readonly description = 'Брокер Freedom Finance. Акции KASE и US рынков. Только спот, без плеча.';
   private readonly baseUrl: string;
   private readonly publicKey: string;
   private readonly privateKey: string;

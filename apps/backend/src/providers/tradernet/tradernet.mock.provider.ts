@@ -17,6 +17,8 @@ import {
 
 export class TradernetMockProvider implements IExchangeProvider {
   readonly name = ProviderName.TRADERNET;
+  readonly title = 'Freedom Broker (Mock)';
+  readonly description = 'Мок-провайдер Tradernet для бэктестов и тестирования.';
 
   async getCandles(_symbol: string, _timeframe: Timeframe, limit: number): Promise<OHLCV[]> {
     const candles: OHLCV[] = [];

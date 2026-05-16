@@ -8,6 +8,15 @@ import { IndicatorsService } from '../../indicators/indicators.service';
 @Injectable()
 export class MtfRsiStrategy implements IStrategy {
   readonly name = 'MTF_RSI';
+  readonly title = 'MTF RSI Дивергенция';
+  readonly description = 'Мультитаймфреймная стратегия: EMA200 (4H) определяет тренд, RSI (15m) ищет перекупленность/перепроданность с объёмным подтверждением.';
+  readonly riskLevel = 'safe' as const;
+  readonly defaultParams = {
+    timeframeFast: '15m', timeframeSlow: '4h',
+    rsiPeriod: 14, rsiOversold: 35, rsiOverbought: 65,
+    emaPeriod: 200, atrPeriod: 14, stopLossMult: 2, takeProfitMult: 4,
+    capitalPct: 0.1, donchianPeriod: 20, leverage: 1, marginType: 'ISOLATED',
+  };
   readonly requiredProvider: ProviderName | 'any' = ProviderName.TRADERNET;
 
   constructor(private readonly indicators: IndicatorsService) {}

@@ -8,6 +8,15 @@ import { IndicatorsService } from '../../indicators/indicators.service';
 @Injectable()
 export class DonchianStrategy implements IStrategy {
   readonly name = 'DONCHIAN';
+  readonly title = 'Donchian Channel';
+  readonly description = 'Пробой канала Дончиана (20 свечей). Лонг при пробое верхней границы, шорт — нижней. ATR-стоп.';
+  readonly riskLevel = 'safe' as const;
+  readonly defaultParams = {
+    timeframeFast: '15m', timeframeSlow: '4h',
+    donchianPeriod: 20, atrPeriod: 14, stopLossMult: 2, takeProfitMult: 4,
+    capitalPct: 0.1, rsiPeriod: 14, rsiOversold: 35, rsiOverbought: 65,
+    emaPeriod: 200, leverage: 1, marginType: 'ISOLATED',
+  };
   readonly requiredProvider: ProviderName | 'any' = 'any';
 
   constructor(private readonly indicators: IndicatorsService) {}

@@ -2,86 +2,106 @@
   <div style="max-width: 700px;">
     <n-h2>Настройки</n-h2>
 
-    <n-card title="Глобальные лимиты" style="margin-bottom: 16px;">
-      <n-form label-placement="left" label-width="200">
-        <n-form-item label="Макс открытых позиций">
-          <n-input-number v-model:value="settings.maxPositions" :min="1" :max="20" />
-        </n-form-item>
-        <n-form-item label="Дневной лимит убытка (%)">
-          <n-input-number v-model:value="settings.dailyLossLimit" :min="-50" :max="0" />
-        </n-form-item>
-      </n-form>
-    </n-card>
+    <n-spin :show="loadingSettings">
+      <n-card title="Глобальные лимиты" style="margin-bottom: 16px;">
+        <n-form label-placement="left" label-width="220">
+          <n-form-item label="Макс открытых позиций">
+            <n-input-number v-model:value="settings['risk.maxPositions']" :min="1" :max="20" />
+          </n-form-item>
+          <n-form-item label="Дневной лимит убытка">
+            <n-input-number
+              v-model:value="settings['risk.dailyLossLimit']"
+              :min="-0.5"
+              :max="0"
+              :step="0.01"
+              :precision="2"
+            />
+            <span style="margin-left: 8px; color: #888;">доля от баланса</span>
+          </n-form-item>
+        </n-form>
+      </n-card>
 
-    <n-card title="Binance Futures" style="margin-bottom: 16px;">
-      <n-form label-placement="left" label-width="200">
-        <n-form-item label="Макс leverage">
-          <n-input-number v-model:value="settings.maxLeverage" :min="1" :max="5" />
-        </n-form-item>
-        <n-form-item label="Тип маржи">
-          <n-select v-model:value="settings.marginType" :options="[{ label: 'ISOLATED', value: 'ISOLATED' }, { label: 'CROSS (не рекомендуется)', value: 'CROSS', disabled: true }]" />
-        </n-form-item>
-      </n-form>
-    </n-card>
+      <n-card title="Binance Futures" style="margin-bottom: 16px;">
+        <n-form label-placement="left" label-width="220">
+          <n-form-item label="Макс leverage">
+            <n-input-number v-model:value="settings['risk.maxLeverage']" :min="1" :max="5" />
+          </n-form-item>
+          <n-form-item label="Тип маржи">
+            <n-select
+              v-model:value="settings['risk.defaultMarginType']"
+              :options="[
+                { label: 'ISOLATED', value: 'ISOLATED' },
+                { label: 'CROSS (не рекомендуется)', value: 'CROSS', disabled: true },
+              ]"
+            />
+          </n-form-item>
+        </n-form>
+      </n-card>
 
-    <n-card title="AI Filter" style="margin-bottom: 16px;">
-      <n-form label-placement="left" label-width="200">
-        <n-form-item label="AI Filter включён">
-          <n-switch v-model:value="settings.aiFilterEnabled" />
-        </n-form-item>
-        <n-form-item label="Порог confidence">
-          <n-slider v-model:value="settings.aiConfidenceThreshold" :min="0" :max="1" :step="0.05" />
-        </n-form-item>
-      </n-form>
-    </n-card>
+      <n-card title="AI Signal Filter" style="margin-bottom: 16px;">
+        <n-form label-placement="left" label-width="220">
+          <n-form-item label="AI Filter включён">
+            <n-switch v-model:value="settings['ai.filterEnabled']" />
+          </n-form-item>
+          <n-form-item label="Порог confidence">
+            <n-slider
+              v-model:value="settings['ai.confidenceThreshold']"
+              :min="0"
+              :max="1"
+              :step="0.05"
+            />
+          </n-form-item>
+          <n-form-item label="Модель Claude">
+            <n-input v-model:value="settings['ai.model']" />
+          </n-form-item>
+        </n-form>
+      </n-card>
 
-    <n-card title="API ключи" style="margin-bottom: 16px;">
-      <n-form label-placement="left" label-width="200">
-        <n-form-item label="Binance API Key">
-          <n-input v-model:value="settings.binanceApiKey" type="password" show-password-on="click" placeholder="Введите ключ..." />
-        </n-form-item>
-        <n-form-item label="Tradernet Public Key">
-          <n-input v-model:value="settings.tradernetPublicKey" type="password" show-password-on="click" placeholder="Введите ключ..." />
-        </n-form-item>
-        <n-form-item label="Telegram Chat ID">
-          <n-input v-model:value="settings.telegramChatId" placeholder="-1001234567890" />
-        </n-form-item>
-      </n-form>
-    </n-card>
+      <n-card title="Режим торговли" style="margin-bottom: 16px;">
+        <n-space align="center">
+          <span>Все боты в Paper mode:</span>
+          <n-switch v-model:value="settings['trading.paperMode']" />
+        </n-space>
+      </n-card>
 
-    <n-card title="Режим торговли" style="margin-bottom: 16px;">
-      <n-space>
-        <span>Все боты в Paper mode:</span>
-        <n-switch v-model:value="settings.allPaper" />
-      </n-space>
-    </n-card>
-
-    <n-button type="primary" :loading="loading" @click="saveSettings">Сохранить</n-button>
+      <n-button type="primary" :loading="saving" @click="saveSettings">Сохранить</n-button>
+    </n-spin>
   </div>
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, ref, onMounted } from 'vue'
 import {
   NH2, NCard, NForm, NFormItem, NInputNumber, NSelect, NSwitch,
-  NSlider, NInput, NSpace, NButton, useMessage,
+  NSlider, NInput, NSpace, NButton, NSpin, useMessage,
 } from 'naive-ui'
-import { useApi } from '../../../shared/composables/useApi'
+import { apiRequest, useApi } from '../../../shared/composables/useApi'
 
 const message = useMessage()
-const { loading, request } = useApi()
+const { loading: saving, request } = useApi()
+const loadingSettings = ref(false)
 
-const settings = reactive({
-  maxPositions: 10,
-  dailyLossLimit: -5,
-  maxLeverage: 3,
-  marginType: 'ISOLATED',
-  aiFilterEnabled: true,
-  aiConfidenceThreshold: 0.6,
-  binanceApiKey: '',
-  tradernetPublicKey: '',
-  telegramChatId: '',
-  allPaper: true,
+const settings = reactive<Record<string, unknown>>({
+  'ai.filterEnabled': true,
+  'ai.model': 'claude-haiku-4-5-20251001',
+  'ai.confidenceThreshold': 0.6,
+  'risk.maxPositions': 10,
+  'risk.dailyLossLimit': -0.05,
+  'risk.maxLeverage': 3,
+  'risk.defaultMarginType': 'ISOLATED',
+  'trading.paperMode': true,
+})
+
+onMounted(async () => {
+  loadingSettings.value = true
+  try {
+    const data = await apiRequest<Record<string, unknown>>('/api/settings')
+    Object.assign(settings, data)
+  } catch {
+    message.error('Ошибка загрузки настроек')
+  } finally {
+    loadingSettings.value = false
+  }
 })
 
 async function saveSettings() {

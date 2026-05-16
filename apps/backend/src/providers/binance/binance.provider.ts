@@ -27,6 +27,8 @@ const MAX_LEVERAGE = 5;
 @Injectable()
 export class BinanceProvider implements IExchangeProvider {
   readonly name = ProviderName.BINANCE;
+  readonly title = 'Binance Futures';
+  readonly description = 'Binance USDM бессрочные фьючерсы. Плечо до x5 ISOLATED. Только крипта.';
   private readonly logger = new Logger(BinanceProvider.name);
   private readonly exchange: ccxt.binanceusdm;
 

@@ -1,3 +1,29 @@
+export interface ExchangeProvider {
+  id: number
+  code: string
+  title: string
+  description: string
+  isActive: boolean
+}
+
+export interface TradingStrategy {
+  id: number
+  code: string
+  title: string
+  description: string
+  riskLevel: 'safe' | 'risky'
+  defaultParams: Record<string, unknown>
+  isActive: boolean
+}
+
+export interface TradingSymbol {
+  id: number
+  code: string
+  title: string
+  description: string
+  isActive: boolean
+}
+
 export interface BotConfig {
   id: number
   name: string

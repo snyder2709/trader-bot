@@ -10,6 +10,16 @@ import { ExchangeFactory } from '../../providers/exchange.factory';
 @Injectable()
 export class FuturesBreakoutStrategy implements IStrategy {
   readonly name = 'FUTURES_BREAKOUT';
+  readonly title = 'Futures Breakout';
+  readonly description = 'Пробой ключевого уровня (20 свечей, 2+ теста) с подтверждением объёма x2 и RSI. Только Binance Futures x3 ISOLATED.';
+  readonly riskLevel = 'risky' as const;
+  readonly defaultParams = {
+    timeframeFast: '15m', timeframeSlow: '4h',
+    atrPeriod: 14, stopLossMult: 1.5, takeProfitMult: 3,
+    capitalPct: 0.05, donchianPeriod: 20, rsiPeriod: 14,
+    rsiOversold: 25, rsiOverbought: 75, emaPeriod: 200,
+    leverage: 3, marginType: 'ISOLATED',
+  };
   readonly requiredProvider = ProviderName.BINANCE;
 
   constructor(

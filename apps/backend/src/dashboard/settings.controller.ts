@@ -1,27 +1,19 @@
 import { Controller, Get, Put, Body } from '@nestjs/common';
+import { SettingsService } from '../registry/settings.service';
 
 @Controller('settings')
 export class SettingsController {
-  private settings = {
-    maxPositions: 10,
-    dailyLossLimit: -5,
-    maxLeverage: 3,
-    marginType: 'ISOLATED',
-    aiFilterEnabled: true,
-    aiConfidenceThreshold: 0.6,
-    allPaper: true,
-  };
+  constructor(private readonly settingsService: SettingsService) {}
 
-  /** Получить текущие настройки */
+  /** Получить все настройки из БД */
   @Get()
   getSettings() {
-    return this.settings;
+    return this.settingsService.getAll();
   }
 
-  /** Сохранить настройки */
+  /** Сохранить настройки в БД */
   @Put()
-  saveSettings(@Body() body: Partial<typeof this.settings>) {
-    this.settings = { ...this.settings, ...body };
-    return this.settings;
+  saveSettings(@Body() body: Record<string, unknown>) {
+    return this.settingsService.setMany(body);
   }
 }

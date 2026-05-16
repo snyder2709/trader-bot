@@ -17,6 +17,8 @@ import {
 
 export class BinanceMockProvider implements IExchangeProvider {
   readonly name = ProviderName.BINANCE;
+  readonly title = 'Binance Futures (Mock)';
+  readonly description = 'Мок-провайдер Binance для бэктестов и тестирования.';
 
   async getCandles(_symbol: string, _timeframe: Timeframe, limit: number): Promise<OHLCV[]> {
     const candles: OHLCV[] = [];

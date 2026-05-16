@@ -2,6 +2,8 @@ import { OHLCV, Quote, Balance, Position, OrderParams, OrderResult, Order, Timef
 
 export interface IExchangeProvider {
   readonly name: ProviderName;
+  readonly title: string;
+  readonly description: string;
   /** Получить OHLCV свечи за период */
   getCandles(symbol: string, timeframe: Timeframe, limit: number): Promise<OHLCV[]>;
   /** Получить текущую котировку символа */

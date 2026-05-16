@@ -23,6 +23,6 @@ import { OrderRecord } from './order-record.entity';
     },
     ExchangeFactory,
   ],
-  exports: [ExchangeFactory, PaperTradeService],
+  exports: [ExchangeFactory, PaperTradeService, TRADERNET_PROVIDER, BINANCE_PROVIDER],
 })
 export class ProvidersModule {}
