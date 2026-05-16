@@ -12,7 +12,7 @@ export interface PortfolioUpdate {
 export function useTradingSocket() {
   const lastUpdate = ref<PortfolioUpdate | null>(null)
 
-  const { data, status, send } = useWebSocket(`${WS_URL}/socket.io`, {
+  const { data, status, send } = useWebSocket(`${WS_URL}`, {
     autoReconnect: {
       retries: 10,
       delay: 3000,
