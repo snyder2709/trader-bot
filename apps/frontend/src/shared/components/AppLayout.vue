@@ -75,7 +75,7 @@ function handleMenuSelect(key: string) {
 
 async function handleKillAll() {
   try {
-    await apiRequest('/bots/kill-all', { method: 'POST' })
+    await apiRequest('/api/bots/kill-all', { method: 'POST' })
     message.success('Все боты остановлены')
   } catch {
     message.error('Ошибка остановки ботов')

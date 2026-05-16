@@ -12,10 +12,10 @@ export class BotConfigController {
     return this.botConfigService.getActiveBots();
   }
 
-  /** Получить конфигурацию бота по ID */
-  @Get(':id')
-  getById(@Param('id', ParseIntPipe) id: number) {
-    return this.botConfigService.getById(id);
+  /** Остановить всех ботов (KILL SWITCH) */
+  @Post('kill-all')
+  killAll() {
+    return this.botConfigService.stopAllBots();
   }
 
   /** Создать нового бота */
@@ -24,15 +24,15 @@ export class BotConfigController {
     return this.botConfigService.create(data);
   }
 
+  /** Получить конфигурацию бота по ID */
+  @Get(':id')
+  getById(@Param('id', ParseIntPipe) id: number) {
+    return this.botConfigService.getById(id);
+  }
+
   /** Обновить конфигурацию бота */
   @Put(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() data: Partial<BotConfig>) {
     return this.botConfigService.update(id, data);
-  }
-
-  /** Остановить всех ботов (KILL SWITCH) */
-  @Post('kill-all')
-  killAll() {
-    return this.botConfigService.stopAllBots();
   }
 }
