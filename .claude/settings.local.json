@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import sys,json; lines=[l for l in sys.stdin if l.strip\\(\\)]; last=lines[-1] if lines else ''''{}''''; d=json.loads\\(last\\); msg=d.get\\(''''message'''',{}\\); content=msg.get\\(''''content'''',[]\\) if isinstance\\(msg,dict\\) else []; [print\\(c.get\\(''''text'''',''''''''\\)\\) for c in content if c.get\\(''''type''''\\)==''''text'''']\")",
+      "Bash(find \"D:/Docs/Projects/My/trader-bot/apps/frontend/src\" -type d -empty -delete)"
+    ]
+  }
+}
